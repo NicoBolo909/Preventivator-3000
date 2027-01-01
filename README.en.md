@@ -21,6 +21,7 @@
 - **PDF:** a quote for the customer and a work order for production.
 - **Dashboard:** orders, revenue, profit, material and print hours.
 - **Italian and English:** choose the language of the app and of the PDFs.
+- **Automatic backup (Windows):** one copy of your data a day in the folder you choose, restored with one click.
 - **Autosave and updates:** automatic saving once a customer is selected, and update checks at startup.
 
 ## The quote

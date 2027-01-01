@@ -1,7 +1,7 @@
 {
-  "version": "3000.1.6.0",
-  "notes": "V1.6: Impostazioni rinnovate, divise in schede, con esempio di prezzo dal vivo e anteprima dell'intestazione del PDF.",
+  "version": "3000.1.7.0",
+  "notes": "V1.7: backup automatico dei dati, con ripristino in un clic.\nPer averlo installa il nuovo Setup dalla pagina delle Release (i dati restano). Su Mac arriverà con i prossimi DMG.",
   "file": "index.html",
-  "sha256": "1dfd8aa082225ea7a7e9f966c77089eb12a47958e480815445d241add60b5b44",
+  "sha256": "ca17df8a3c50be8f55849e78748143dd1188ca85f8440b5d051df64bc6eefa00",
   "needShell": 2
 }
