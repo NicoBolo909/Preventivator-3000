@@ -1,7 +1,7 @@
 {
-  "version": "3000.1.7.0",
-  "notes": "V1.7: backup automatico dei dati, con ripristino in un clic.\nPer averlo installa il nuovo Setup dalla pagina delle Release (i dati restano). Su Mac arriverà con i prossimi DMG.",
+  "version": "3000.1.8.0",
+  "notes": "V1.8: grafica nuova, scura o chiara, con modello 3D a strati.\nPer la nuova icona e la stampa in corso della Bambu Lab installa il nuovo Setup dalla pagina delle Release (i dati restano). Su Mac arriveranno con i prossimi DMG.",
   "file": "index.html",
-  "sha256": "ca17df8a3c50be8f55849e78748143dd1188ca85f8440b5d051df64bc6eefa00",
+  "sha256": "c1f808e36956793be78818ba1058461a244ded4ef4aee72523256f704a4e5cb8",
   "needShell": 2
 }

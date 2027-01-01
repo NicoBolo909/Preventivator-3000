@@ -14,12 +14,14 @@
 - **Slicing automatico con Bambu Studio, OrcaSlicer o PrusaSlicer:** elabora file 3MF, STL e STEP senza aprire la finestra dello slicer, anche più file insieme.
 - **File di qualsiasi slicer:** legge tempo, peso, colori e anteprima dai file già affettati di Bambu Studio, OrcaSlicer, PrusaSlicer (anche .bgcode), Cura (anche .ufp), Simplify3D e ideaMaker.
 - **Costi reali:** il costo orario della stampante si calcola da prezzo e vita utile.
-- **Anteprima 3D:** posiziona e ruota il modello sul piatto della Bambu Lab A1.
+- **Anteprima 3D:** vedi il modello nel preventivo, e posizionalo e ruotalo sul piatto della Bambu Lab A1.
+- **Stampa in corso (Windows, Bambu Lab):** strato, percentuale, tempo rimanente e temperature nella dashboard, in sola lettura. Provato con la Bambu Lab A1.
 - **Magazzino materiali:** quantità rimaste per bobina e avvisi sotto soglia.
 - **Import dallo slicer:** stampanti, materiali e profili di stampa da Bambu Studio, OrcaSlicer o PrusaSlicer.
 - **Libreria colori:** importa le tabelle colori in PDF e scegli il colore del materiale con un clic.
 - **PDF:** preventivo per il cliente e ordine di lavorazione.
 - **Dashboard:** ordini, fatturato, profitto, materiale e ore di stampa.
+- **Aspetto scuro o chiaro:** cinque colori a scelta, oppure come il computer.
 - **Italiano e inglese:** lingua del programma e dei PDF a scelta.
 - **Backup automatico (Windows):** una copia dei dati al giorno nella cartella che scegli, con ripristino in un clic.
 - **Autosave e aggiornamenti:** salvataggio automatico quando il cliente è selezionato e aggiornamenti all'avvio.
@@ -35,6 +37,10 @@ Ogni modifica aggiorna subito il riassunto: costi, profitto e totale finale.
 Stato, totale e azioni rapide per aprire, duplicare o esportare in PDF.
 
 ![Elenco dei preventivi](docs/screenshots/preventivi.png)
+
+## Scuro o chiaro
+
+![Dashboard con il tema chiaro](docs/screenshots/tema-chiaro.png)
 
 ## Materiali e stampanti
 
