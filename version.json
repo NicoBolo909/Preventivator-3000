@@ -1,7 +1,7 @@
 {
-  "version": "3000.1.8.0",
-  "notes": "V1.8: grafica nuova, scura o chiara, con modello 3D a strati.\nPer la nuova icona e la stampa in corso della Bambu Lab installa il nuovo file per Windows o Mac dalla pagina delle Release (i dati restano).",
+  "version": "3000.1.9.0",
+  "notes": "V1.9: prezzo minimo e arrotondamento, supplemento urgenza, confronto tra materiali e stampanti, logo e foto nel PDF, scheda cliente, promemoria di manutenzione. In dashboard i pesi sono in grammi fino a 1 kg.\nNon serve un nuovo programma di installazione. I preventivi già fatti non cambiano.",
   "file": "index.html",
-  "sha256": "c1f808e36956793be78818ba1058461a244ded4ef4aee72523256f704a4e5cb8",
+  "sha256": "e7ad45d25d60bdadeb7ef90d607c996489764b800e46766a83099c3b0a1decf3",
   "needShell": 2
 }

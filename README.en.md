@@ -13,13 +13,17 @@
 - **Complete quotes:** customers, discounts, shipping, deposits, VAT and extra services.
 - **Automatic slicing with Bambu Studio, OrcaSlicer or PrusaSlicer:** process 3MF, STL and STEP files without opening the slicer window, including several files at once.
 - **Files from any slicer:** reads time, weight, colors and preview from already sliced files from Bambu Studio, OrcaSlicer, PrusaSlicer (including .bgcode), Cura (including .ufp), Simplify3D and ideaMaker.
+- **Tailored pricing:** minimum price, total rounding and rush surcharge.
+- **Compare:** the same part with other materials and printers, prices side by side.
 - **Real costs:** the printer's hourly cost is calculated from its price and service life.
 - **3D preview:** see the model in the quote, and place and rotate it on the Bambu Lab A1 plate.
 - **Current print (Bambu Lab):** layer, percentage, time left and temperatures in the dashboard, read-only. Tested with the Bambu Lab A1. [How to connect your printer](docs/connect-your-printer.md)
 - **Material stock:** remaining amount for each spool and low-stock alerts.
 - **Import from your slicer:** printers, materials and print profiles from Bambu Studio, OrcaSlicer or PrusaSlicer.
 - **Color library:** import color tables from PDF and pick a material color with one click.
-- **PDF:** a quote for the customer and a work order for production.
+- **PDF:** quote with your logo and photos of the finished part, and work order.
+- **Customer page:** past jobs, total spent and last order repeated with one click.
+- **Maintenance:** reminders for each printer, by print hours or days.
 - **Dashboard:** orders, revenue, profit, material and print hours.
 - **Dark or light look:** five colors to choose from, or follow the computer.
 - **Italian and English:** choose the language of the app and of the PDFs.
@@ -32,11 +36,19 @@ Every change immediately updates the summary: costs, profit and final total.
 
 ![Filling in a quote](docs/screenshots/en/quote.png)
 
+**Compare** shows what the same part costs with other materials or printers.
+
+![Comparing materials and printers](docs/screenshots/en/compare.png)
+
 ## All your quotes
 
 Status, total and quick actions to open, duplicate or export to PDF.
 
 ![Quote list](docs/screenshots/en/quotes.png)
+
+## Customer page
+
+![A customer page](docs/screenshots/en/customer.png)
 
 ## Dark or light
 
@@ -47,6 +59,8 @@ Status, total and quick actions to open, duplicate or export to PDF.
 ![Material management](docs/screenshots/en/materials.png)
 
 ![Printer management](docs/screenshots/en/printers.png)
+
+![Maintenance reminders](docs/screenshots/en/maintenance.png)
 
 ## Color library
 

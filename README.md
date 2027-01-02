@@ -13,13 +13,17 @@
 - **Preventivi completi:** clienti, sconti, spedizione, acconto, IVA e servizi extra.
 - **Slicing automatico con Bambu Studio, OrcaSlicer o PrusaSlicer:** elabora file 3MF, STL e STEP senza aprire la finestra dello slicer, anche più file insieme.
 - **File di qualsiasi slicer:** legge tempo, peso, colori e anteprima dai file già affettati di Bambu Studio, OrcaSlicer, PrusaSlicer (anche .bgcode), Cura (anche .ufp), Simplify3D e ideaMaker.
+- **Prezzi su misura:** prezzo minimo, arrotondamento del totale e supplemento per le urgenze.
+- **Confronto:** lo stesso pezzo con altri materiali e stampanti, con i prezzi affiancati.
 - **Costi reali:** il costo orario della stampante si calcola da prezzo e vita utile.
 - **Anteprima 3D:** vedi il modello nel preventivo, e posizionalo e ruotalo sul piatto della Bambu Lab A1.
 - **Stampa in corso (Bambu Lab):** strato, percentuale, tempo rimanente e temperature nella dashboard, in sola lettura. Provato con la Bambu Lab A1. [Come collegare la stampante](docs/collegare-la-stampante.md)
 - **Magazzino materiali:** quantità rimaste per bobina e avvisi sotto soglia.
 - **Import dallo slicer:** stampanti, materiali e profili di stampa da Bambu Studio, OrcaSlicer o PrusaSlicer.
 - **Libreria colori:** importa le tabelle colori in PDF e scegli il colore del materiale con un clic.
-- **PDF:** preventivo per il cliente e ordine di lavorazione.
+- **PDF:** preventivo con il tuo logo e le foto del pezzo finito, e ordine di lavorazione.
+- **Scheda cliente:** lavori fatti, totale speso e ultimo ordine da rifare con un clic.
+- **Manutenzione:** promemoria per ogni stampante, a ore di stampa o a giorni.
 - **Dashboard:** ordini, fatturato, profitto, materiale e ore di stampa.
 - **Aspetto scuro o chiaro:** cinque colori a scelta, oppure come il computer.
 - **Italiano e inglese:** lingua del programma e dei PDF a scelta.
@@ -32,11 +36,19 @@ Ogni modifica aggiorna subito il riassunto: costi, profitto e totale finale.
 
 ![Compilazione di un preventivo](docs/screenshots/preventivo.png)
 
+Con **Confronta** vedi quanto costa lo stesso pezzo con altri materiali o stampanti.
+
+![Confronto tra materiali e stampanti](docs/screenshots/confronto.png)
+
 ## Tutti i preventivi
 
 Stato, totale e azioni rapide per aprire, duplicare o esportare in PDF.
 
 ![Elenco dei preventivi](docs/screenshots/preventivi.png)
+
+## Scheda cliente
+
+![Scheda di un cliente](docs/screenshots/scheda-cliente.png)
 
 ## Scuro o chiaro
 
@@ -47,6 +59,8 @@ Stato, totale e azioni rapide per aprire, duplicare o esportare in PDF.
 ![Gestione dei materiali](docs/screenshots/materiali.png)
 
 ![Gestione delle stampanti](docs/screenshots/stampanti.png)
+
+![Promemoria di manutenzione](docs/screenshots/manutenzione.png)
 
 ## Libreria colori
 
