@@ -1,0 +1,87 @@
+# Crea i DMG per Mac dal Setup di Windows gia' pubblicato e li prova su Mac veri.
+# Con "run_da_pubblicare" carica nella release i DMG di un'esecuzione gia' riuscita.
+name: DMG per Mac
+on:
+  workflow_dispatch:
+    inputs:
+      tag: { description: 'Release, per esempio V1.8', required: true }
+      versione: { description: 'Versione del Setup, per esempio 1.8.0', required: true }
+      run_da_pubblicare: { description: 'Numero dell''esecuzione da pubblicare (vuoto = solo creare e provare)', required: false, default: '' }
+permissions:
+  contents: read
+env:
+  TAG: ${{ inputs.tag }}
+  VER: ${{ inputs.versione }}
+  RUN: ${{ inputs.run_da_pubblicare }}
+jobs:
+  crea:
+    if: inputs.run_da_pubblicare == ''
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: File del programma dal Setup
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          set -euo pipefail
+          command -v 7z >/dev/null || command -v 7zz >/dev/null || brew install sevenzip
+          Z=$(command -v 7zz || command -v 7z)
+          F="Preventivator3000-Setup-$VER.exe"
+          gh release download "$TAG" -p "$F" -D scarico
+          gh release view "$TAG" --json assets -q ".assets[]|select(.name==\"$F\")|.digest" | sed 's/sha256://' > atteso
+          [ "$(shasum -a 256 "scarico/$F" | cut -d' ' -f1)" = "$(cat atteso)" ]
+          "$Z" x -y -oesterno "scarico/$F" >/dev/null
+          "$Z" x -y -ointerno "$(find esterno -name 'app-64.7z')" >/dev/null
+          mkdir lavoro; cp interno/resources/app/* lavoro/; cp mac/Crea-Setup-Mac.command mac/icon.icns mac/icon.png lavoro/
+          node -e "const fs=require('fs'),p=JSON.parse(fs.readFileSync('lavoro/package.json'));if(p.version!==process.env.VER)throw new Error('versione '+p.version);p.devDependencies={electron:'33.2.0'};fs.writeFileSync('lavoro/package.json',JSON.stringify(p,null,2))"
+          ls -la lavoro
+      - name: Crea i DMG
+        run: |
+          mkdir -p "$HOME/Desktop"
+          bash lavoro/Crea-Setup-Mac.command
+          ls -la "$HOME/Desktop/Preventivator3000-DMG"; shasum -a 256 "$HOME/Desktop/Preventivator3000-DMG"/*.dmg
+          mv "$HOME/Desktop/Preventivator3000-DMG" dmg
+      - uses: actions/upload-artifact@v4
+        with: { name: dmg, path: dmg/*.dmg, compression-level: 0, if-no-files-found: error }
+  prova:
+    needs: crea
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, tipo: AppleSilicon, arch: arm64 }
+          - { os: macos-15-intel, tipo: Intel, arch: x86_64 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { name: dmg, path: dmg }
+      - name: Installa e prova
+        run: |
+          set -euo pipefail
+          [ "$(uname -m)" = "${{ matrix.arch }}" ]
+          hdiutil verify "dmg/Preventivator3000-$VER-Mac-${{ matrix.tipo }}.dmg"
+          hdiutil attach -nobrowse -mountpoint /tmp/vol "dmg/Preventivator3000-$VER-Mac-${{ matrix.tipo }}.dmg"
+          ls -la /tmp/vol; cp -R "/tmp/vol/Preventivator 3000.app" /Applications/
+          codesign --verify --deep --strict "/Applications/Preventivator 3000.app"
+          lipo -archs "/Applications/Preventivator 3000.app/Contents/MacOS/Electron"
+          node mac/prova.mjs "/Applications/Preventivator 3000.app/Contents/MacOS/Electron" immagini "$VER"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'immagini-${{ matrix.tipo }}', path: immagini, if-no-files-found: ignore }
+  pubblica:
+    if: inputs.run_da_pubblicare != ''
+    runs-on: ubuntu-latest
+    permissions: { contents: write, actions: read }
+    env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+    steps:
+      - run: |
+          set -euo pipefail
+          [ "$(gh run view "$RUN" --json conclusion -q .conclusion)" = success ]
+          gh run download "$RUN" -n dmg -D dmg
+          ls "dmg/Preventivator3000-$VER-Mac-AppleSilicon.dmg" "dmg/Preventivator3000-$VER-Mac-Intel.dmg"
+          gh release upload "$TAG" dmg/*.dmg --clobber
+          shasum -a 256 dmg/*.dmg
