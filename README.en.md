@@ -15,7 +15,7 @@
 - **Files from any slicer:** reads time, weight, colors and preview from already sliced files from Bambu Studio, OrcaSlicer, PrusaSlicer (including .bgcode), Cura (including .ufp), Simplify3D and ideaMaker.
 - **Real costs:** the printer's hourly cost is calculated from its price and service life.
 - **3D preview:** see the model in the quote, and place and rotate it on the Bambu Lab A1 plate.
-- **Current print (Windows, Bambu Lab):** layer, percentage, time left and temperatures in the dashboard, read-only. Tested with the Bambu Lab A1.
+- **Current print (Windows, Bambu Lab):** layer, percentage, time left and temperatures in the dashboard, read-only. Tested with the Bambu Lab A1. [How to connect your printer](docs/connect-your-printer.md)
 - **Material stock:** remaining amount for each spool and low-stock alerts.
 - **Import from your slicer:** printers, materials and print profiles from Bambu Studio, OrcaSlicer or PrusaSlicer.
 - **Color library:** import color tables from PDF and pick a material color with one click.

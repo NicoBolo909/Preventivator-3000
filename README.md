@@ -15,7 +15,7 @@
 - **File di qualsiasi slicer:** legge tempo, peso, colori e anteprima dai file già affettati di Bambu Studio, OrcaSlicer, PrusaSlicer (anche .bgcode), Cura (anche .ufp), Simplify3D e ideaMaker.
 - **Costi reali:** il costo orario della stampante si calcola da prezzo e vita utile.
 - **Anteprima 3D:** vedi il modello nel preventivo, e posizionalo e ruotalo sul piatto della Bambu Lab A1.
-- **Stampa in corso (Windows, Bambu Lab):** strato, percentuale, tempo rimanente e temperature nella dashboard, in sola lettura. Provato con la Bambu Lab A1.
+- **Stampa in corso (Windows, Bambu Lab):** strato, percentuale, tempo rimanente e temperature nella dashboard, in sola lettura. Provato con la Bambu Lab A1. [Come collegare la stampante](docs/collegare-la-stampante.md)
 - **Magazzino materiali:** quantità rimaste per bobina e avvisi sotto soglia.
 - **Import dallo slicer:** stampanti, materiali e profili di stampa da Bambu Studio, OrcaSlicer o PrusaSlicer.
 - **Libreria colori:** importa le tabelle colori in PDF e scegli il colore del materiale con un clic.
