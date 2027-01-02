@@ -10,8 +10,8 @@ With the printer connected, the dashboard shows the current print: layer, percen
 
 ## What you need
 
-- **Preventivator 3000 V1.8 or later for Windows**, installed with the Setup from the [latest release](../../../releases/latest). The automatic update alone is not enough.
-- A Bambu Lab printer, switched on. The connection is tested with the **A1**; other models have not been verified.
+- **Preventivator 3000 V1.8 or later**, for Windows or Mac, installed with the file from the [latest release](../../../releases/latest). The automatic update alone is not enough.
+- A Bambu Lab printer, switched on. The connection is tested with the **A1** from Windows. From a Mac it has only been tested with a simulated printer; other models have not been verified.
 - Computer and printer on the **same** home network.
 
 ## 1. Read the details on the printer
@@ -30,7 +30,7 @@ On the A1 screen, open **Settings**. Names may vary slightly with the firmware.
 ## 2. Enter them in the app
 
 1. Open **Settings → Printer**.
-2. Press **Search** and wait a few seconds. If Windows asks for permission, allow access on private networks. If the printer is found, the IP address and serial number are filled in for you; otherwise type them in.
+2. Press **Search** and wait a few seconds. If Windows asks for permission, allow access on private networks; if the Mac asks, allow access to the local network. If the printer is found, the IP address and serial number are filled in for you; otherwise type them in.
 3. Enter the **access code**, respecting upper and lower case.
 4. Press **Save and connect**.
 
@@ -57,6 +57,8 @@ While printing, the model grows together with the real part. The app looks it up
 | **The printer with this serial number does not answer** | Check the serial number and IP address. |
 | **The printer identifies itself differently than usual** | If you updated or replaced it, enter the code again and save. |
 | **No printer found** | The search may be blocked by the firewall or router. Enter the details by hand. |
+
+On a Mac, also check **System Settings → Privacy & Security → Local Network**: Preventivator 3000 must be turned on.
 
 A guest Wi-Fi network or a VPN can also prevent the connection.
 

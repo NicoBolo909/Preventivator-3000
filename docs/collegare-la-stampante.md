@@ -10,8 +10,8 @@ Con la stampante collegata vedi nella dashboard la stampa in corso: strato, perc
 
 ## Cosa serve
 
-- **Preventivator 3000 V1.8 o successivo per Windows**, installato con il Setup delle [Release](../../../releases/latest). L'aggiornamento automatico da solo non basta.
-- Una stampante Bambu Lab accesa. Il collegamento è provato con la **A1**; con altri modelli non è stato verificato.
+- **Preventivator 3000 V1.8 o successivo**, per Windows o Mac, installato con il file delle [Release](../../../releases/latest). L'aggiornamento automatico da solo non basta.
+- Una stampante Bambu Lab accesa. Il collegamento è provato con la **A1** da Windows. Da Mac è stato provato solo con una stampante simulata; con altri modelli non è stato verificato.
 - Computer e stampante sulla **stessa rete** di casa.
 
 ## 1. Leggi i dati sulla stampante
@@ -30,7 +30,7 @@ Sullo schermo della A1 apri **Impostazioni**. I nomi possono cambiare un po' con
 ## 2. Inseriscili nel programma
 
 1. Apri **Impostazioni → Stampante**.
-2. Premi **Cerca** e attendi qualche secondo. Se Windows chiede il permesso, consenti l'accesso alle reti private. Se la stampante viene trovata, indirizzo IP e numero di serie si compilano da soli; altrimenti scrivili a mano.
+2. Premi **Cerca** e attendi qualche secondo. Se Windows chiede il permesso, consenti l'accesso alle reti private; se lo chiede il Mac, consenti l'accesso alla rete locale. Se la stampante viene trovata, indirizzo IP e numero di serie si compilano da soli; altrimenti scrivili a mano.
 3. Scrivi il **codice di accesso**, rispettando maiuscole e minuscole.
 4. Premi **Salva e collega**.
 
@@ -57,6 +57,8 @@ Durante la stampa il modello cresce insieme al pezzo vero. Il programma lo cerca
 | **Non risponde la stampante con questo numero di serie** | Controlla numero di serie e indirizzo IP. |
 | **La stampante si presenta in modo diverso dal solito** | Se l'hai aggiornata o sostituita, riscrivi il codice e salva. |
 | **Nessuna stampante trovata** | La ricerca può essere bloccata dal firewall o dal router. Scrivi i dati a mano. |
+
+Su Mac controlla anche **Impostazioni di Sistema → Privacy e sicurezza → Rete locale**: Preventivator 3000 deve essere attivo.
 
 Anche una rete Wi-Fi per ospiti o una VPN può impedire il collegamento.
 

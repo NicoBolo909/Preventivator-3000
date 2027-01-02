@@ -1,6 +1,6 @@
 {
   "version": "3000.1.8.0",
-  "notes": "V1.8: grafica nuova, scura o chiara, con modello 3D a strati.\nPer la nuova icona e la stampa in corso della Bambu Lab installa il nuovo Setup dalla pagina delle Release (i dati restano). Su Mac arriveranno con i prossimi DMG.",
+  "notes": "V1.8: grafica nuova, scura o chiara, con modello 3D a strati.\nPer la nuova icona e la stampa in corso della Bambu Lab installa il nuovo file per Windows o Mac dalla pagina delle Release (i dati restano).",
   "file": "index.html",
   "sha256": "c1f808e36956793be78818ba1058461a244ded4ef4aee72523256f704a4e5cb8",
   "needShell": 2
