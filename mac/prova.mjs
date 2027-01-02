@@ -13,9 +13,10 @@ const cmd = (method, params = {}) => new Promise(r => { q.set(++id, r); ws.send(
 const ev = async e => { const r = await cmd('Runtime.evaluate', { expression: e, awaitPromise: true, returnByValue: true }); return r.result.value; };
 const shot = async n => { const r = await cmd('Page.captureScreenshot'); if (r.data) fs.writeFileSync(out + '/' + n, Buffer.from(r.data, 'base64')); };
 await cmd('Runtime.enable'); await sl(3000);
-const i = await ev('api.otaInfo().then(i=>i.version+" "+i.shell)'); ok('versione', i === '3000.' + ver + ' 5', i);
+const i = await ev('api.otaInfo().then(i=>i.version+" "+i.shell)'); ok('versione', i === '3000.' + ver + ' 6', i);
 await ev(`window.alert=m=>{window.__al=m};db.clients=[{id:'c1',name:'Cliente di prova'}];db.materials=[{id:'m1',name:'PLA Basic',type:'PLA',color:'#00b1b7',costKg:22,stock:780,alert:200,cap:1000,density:1.24}];db.printers=[{id:'p1',name:'Bambu Lab A1',costHour:.08,watts:120,preheatWh:30}];db.quotes=[{id:'q1',num:1,date:new Date().toISOString().slice(0,10),clientId:'c1',title:'Prova',status:'Completato',extras:[],disc:0,ship:0,items:[{name:'Vaso',matId:'m1',prId:'p1',pfId:'',g:100,h:5,qty:1,min:0}]}];save();1`);
 for (const v of ['quotes', 'clients', 'materials', 'printers', 'profiles', 'extras', 'set', 'dash']) { await ev(`go('${v}')`); await sl(250); ok('pagina ' + v, await ev("$('main').innerText.length>20")); }
+ok('barra di sistema su Mac', await ev("!document.documentElement.classList.contains('tb')")); ok('finestra di slicing', await ev("(async()=>{openQ('q1');await sliceDlg(['/tmp/prova.stl']);const r=$('#dlg').open&&!!$('#slg')&&!$('#slg').disabled;$('#dlg').close();return r})()"));
 ok('totale calcolato', await ev('calc(db.quotes[0]).total>0')); ok('backup', await ev('bkRun(true).then(()=>api.backupInfo()).then(i=>i.list.length>0)'));
 // stampante simulata
 const sn = '01P00A000000001'; execSync(`openssl req -x509 -newkey rsa:2048 -nodes -keyout ${tmp}/k -out ${tmp}/c -days 2 -subj /CN=${sn}`, { stdio: 'ignore' });

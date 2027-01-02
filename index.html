@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!--APP_VER=3000.1.9.0-->
+<!--APP_VER=3000.2.0.0-->
 <html lang="it"><head><meta charset="utf-8"><title>Preventivator 3000</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -437,6 +437,9 @@ td{font-variant-numeric:tabular-nums}
 .clk{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:14px}.clk .card{margin:0}
 .mtr{display:grid;grid-template-columns:minmax(0,1fr) 96px 124px 190px auto auto;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--bd)}.mtr>input{margin:0;width:100%}.mtbar span{font-size:12.5px}.mtbar i{display:block;height:4px;border-radius:9px;background:var(--tint2);margin-top:5px;overflow:hidden}.mtbar u{display:block;height:100%;background:var(--ac)}.mtbar u.due{background:#ffb35c}@media(max-width:1000px){.mtr{grid-template-columns:1fr 1fr}.mtr>input{grid-column:1/-1}}
 .mtd{margin-bottom:14px!important}.mtd .nrw{align-items:center}
+/* barra in alto disegnata dalla pagina (Windows, shell 6) */
+.tb body{height:calc(100vh - 34px);margin-top:34px}#tbar{display:none}.tb #tbar{display:flex;position:fixed;left:0;top:0;right:0;height:34px;z-index:95;align-items:center;gap:8px;padding:0 150px 0 12px;background:var(--bg);color:var(--mu);font-size:12.5px;-webkit-app-region:drag;user-select:none}#tbar svg{width:16px;height:16px;color:var(--ac);flex:none}
+.tb #drwbg,.tb #drw{top:34px}.tb #orb{top:34px!important}.tb dialog::backdrop{top:34px}.tb dialog{max-height:calc(100vh - 80px)}
 /* barre di scorrimento */
 ::-webkit-scrollbar{width:11px;height:11px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--tx) 18%,transparent);border-radius:99px;border:3px solid transparent;background-clip:padding-box}::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--tx) 30%,transparent);border:3px solid transparent;background-clip:padding-box}
 @media(max-width:1180px){main{padding:22px 20px 32px}}
@@ -467,7 +470,7 @@ td{font-variant-numeric:tabular-nums}
 #pr .bk{margin-top:10px;padding:9px 12px;background:#f3f6f5;border-radius:6px}
 #pr .ft{margin-top:22px;color:#777;font-size:11px;text-align:center}}
 </style></head><body>
-<nav></nav><main></main><dialog id="dlg"></dialog><div id="pr"></div>
+<div id="tbar" data-nt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M3.5 9.5L12 5.2L20.5 9.5L12 13.8Z" fill="currentColor" fill-opacity=".3"/><path d="M3.5 13.3L12 17.6L20.5 13.3" opacity=".8"/><path d="M3.5 17.1L12 21.4L20.5 17.1" opacity=".5"/></svg>Preventivator 3000</div><nav></nav><main></main><dialog id="dlg"></dialog><div id="pr"></div>
 <script>
 const $=s=>document.querySelector(s),KEY='preventivi3d';
 const sw=c=>c?`<span style="display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;background:${String(c).replace(/[^#\w]/g,'')};border:1px solid #888;-webkit-print-color-adjust:exact;print-color-adjust:exact"></span>`:'';
@@ -697,12 +700,13 @@ function dn(o,fn,c){const k=Object.entries(o).sort((a,b)=>b[1]-a[1]),t=k.reduce(
  return `<div class=dn><div class=ring style="background:conic-gradient(${g})"><span>${fn(t)}</span></div><div class=lg2>${k.map(([n,v],i)=>`<div><i style="background:${cols[i]}"></i>${esc(n)}<em>${fn(v)}</em></div>`).join('')}</div></div>`;}
 const THEMES=[['n-acqua','Acqua','#05090b','#0d181b','#5ef2d6','#087466'],['n-arancio','Arancio','#05090b','#0d181b','#ff8a3d','#b4500b'],['n-lime','Lime','#05090b','#0d181b','#c5f250','#4f6f00'],['n-blu','Blu','#05090b','#0d181b','#6aa8ff','#2159c9'],['n-rosso','Rosso','#05090b','#0d181b','#ff6b84','#c2264a']];
 function curTheme(){let t='';try{t=localStorage.getItem('p3dtheme')}catch(e){}return THEMES.some(x=>x[0]==t)?t:'n-acqua'}
-function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('p3dtheme',t)}catch(e){}if(cur=='set')go('set')}
+function setTheme(t){document.documentElement.dataset.theme=t;barSync();try{localStorage.setItem('p3dtheme',t)}catch(e){}if(cur=='set')go('set')}
 /* aspetto: scuro, chiaro o come il computer. I vecchi temi chiari restano chiari */
 const mqD=matchMedia('(prefers-color-scheme:dark)');
 function curMode(){let m='',t='';try{m=localStorage.getItem('p3dmode');t=localStorage.getItem('p3dtheme')}catch(e){}return ['dark','light','auto'].includes(m)?m:['light','forest','sand','rose'].includes(t)?'light':t=='auto'?'auto':'dark'}
 const isLight=()=>document.documentElement.dataset.mode=='light';
-function applyMode(){const m=curMode();document.documentElement.dataset.mode=m=='auto'?(mqD.matches?'dark':'light'):m}
+function applyMode(){const m=curMode();document.documentElement.dataset.mode=m=='auto'?(mqD.matches?'dark':'light'):m;barSync()}
+function barSync(){if(!(window.api&&api.bar))return;const r=document.documentElement,c=getComputedStyle(r),v=k=>c.getPropertyValue(k).trim();r.classList.add('tb');api.bar(v('--bg'),v('--tx'))}
 function setMode(m){try{localStorage.setItem('p3dmode',m)}catch(e){}applyMode();if(cur=='set')go('set')}
 mqD.addEventListener('change',()=>{applyMode();if(cur=='materials')go(cur)});
 try{if(!localStorage.getItem('p3dmode'))localStorage.setItem('p3dmode',curMode())}catch(e){}
@@ -1223,7 +1227,8 @@ async function openOrient(path,cur,done){
 async function sliceDlg(files){
  if(!(window.api&&api.slice))return;
  let F=files||[],pr={machine:[],process:[],filament:[],current:{}},sv={};
- try{pr=await api.presets()}catch(e){}
+ if(sliceDlg.on)return;sliceDlg.on=1;const wt=setTimeout(()=>{$('#dlg').style.width='';$('#dlg').innerHTML=`<h3>Slicing</h3><p class=mu data-nt>${T2('Leggo i profili dello slicer…','Reading the slicer profiles…')}</p>`;if(!$('#dlg').open)$('#dlg').showModal()},150);
+ try{pr=await api.presets({slice:1})}catch(e){}clearTimeout(wt);sliceDlg.on=0;
  try{sv=JSON.parse(localStorage.getItem(SLK)||'{}')}catch(e){}
  const cur=pr.current||{},pick=(k)=>{const l=pr[k]||[];return(l.find(x=>x.file==sv[k])||l.find(x=>x.name==cur[k])||{}).file||''};
  const sel=(k,l)=>k=='filament'?`<div class=lb>${l}<select id=sl_filament hidden></select><div id=slf class=cs></div></div>`:`<label>${l}<select id="sl_${k}"></select></label>`;
@@ -1261,10 +1266,14 @@ async function sliceDlg(files){
  const showF=()=>{$('#slfl').innerHTML=F.length?F.map((f,i)=>{const o=O[f],nm=f.replace(/^.*[\\/]/,''),ok=false;return `<div class=ofr><span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(f)}">${esc(nm)}</span>${o&&(o.x||o.y||o.z)?`<span class=bdg>X${o.x}° Y${o.y}° Z${o.z}°</span>`:''}${ok?`<button type=button onclick="_orf(${i})">Orienta…</button>`:''}</div>`}).join(''):'Nessun file selezionato.';$('#slg').disabled=!F.length};
  window._orf=i=>openOrient(F[i],O[F[i]]||{x:0,y:0,z:0},r=>{O[F[i]]=r;showF()});
  $('#slp').onclick=async()=>{const r=await api.pickModels();if(r&&r.length){F=r;showF()}};showF();
- $('#dlg').showModal();
- $('#slg').onclick=async()=>{
-  const o={files:[...F],machine:$('#sl_machine').value,process:$('#sl_process').value,filament:$('#sl_filament').value};
-  if(SUP.mode)o.support={mode:SUP.mode,plate:SUP.plate,angle:SUP.angle};
+ if(!$('#dlg').open)$('#dlg').showModal();
+ const mkO=()=>{const o={files:[...F],machine:$('#sl_machine').value,process:$('#sl_process').value,filament:$('#sl_filament').value};if(SUP.mode)o.support={mode:SUP.mode,plate:SUP.plate,angle:SUP.angle};return o};
+ /* comincia in anticipo mentre si guardano le opzioni; ogni modifica lo fa ripartire */
+ if(api.sliceAhead){const dl=$('#dlg'),bx=$('#slg');let last='',run=false;const iv=setInterval(()=>{if(!dl.open||!bx.isConnected||bx.dataset.go){clearInterval(iv);if(!bx.dataset.go)api.sliceAhead(null);return}
+  const o=mkO();if(o.filament.startsWith('m:')){const pp=matPreset(o.filament.slice(2),window._sfl||[]);o.filament=pp?pp.file:''}const k=JSON.stringify(o);
+  if(k!=last){last=k;if(run){run=false;api.sliceAhead(null)}}else if(!run&&F.length){run=true;api.sliceAhead(o)}},400)}
+ $('#slg').onclick=async()=>{$('#slg').dataset.go=1;
+  const o=mkO();
   try{localStorage.setItem(SLK,JSON.stringify(Object.assign({},o,{support:SUP})))}catch(e){}
   let forceMat=null;if(o.filament.startsWith('m:')){forceMat=o.filament.slice(2);const pp=matPreset(forceMat,window._sfl||[]);o.filament=pp?pp.file:''}
   $('#slg').disabled=true;$('#slx').disabled=true;$('#slp').disabled=true;$('#slst').innerHTML=A1ANIM+'<div id=slt>Preparazione…</div>';
@@ -1352,8 +1361,13 @@ function payHtml(q,total){const S=db.settings,w=q.pay||'';if(w=='none')return ''
  if(sat)b+=/^https?:/i.test(sat)?`<a class="ppb sa" href="${esc(sat)}">Paga con Satispay</a>`:`<span class="ppb sa">Satispay: ${esc(sat)}</span>`;
  if(!b&&!iban)return '';
  return `<div class=pay><b>Come pagare — ${eur(total)}</b><div class=pbt>${b}</div>${iban?`<div class=bk><b>Bonifico bancario</b><br>${S.holder?'Intestatario: '+esc(S.holder)+'<br>':''}IBAN: <b>${esc(ib)}</b>${S.bank?'<br>Banca: '+esc(S.bank):''}<br>Causale: Preventivo n. ${q.num}</div>`:''}</div>`}
+/* nel PDF l'arrotondamento non ha una riga sua: va nell'importo minimo, se c'e', altrimenti nei prezzi degli articoli. Il totale non cambia */
+function pdfRnd(q,r){r.xk=1;if(Math.abs(r.rnd)<1e-9)return r;if(r.min){r.min+=r.rnd;return r}
+ const d=1-(+q.disc||0)/100,u=q.urg?1+(+q.urgP||0)/100:1,sub=(r.net-r.ship)/(d*u),add=sub-r.sub;
+ if(r.price>.004){const k=1+add/r.price;r.rows.forEach(w=>{w.unit*=k;w.tot*=k})}else r.xk=1+add/r.ex;
+ r.sub=sub;r.disc=sub*(1-d);r.urg=sub*d*(u-1);return r}
 async function printQ(id,work){
- const q=id?find('quotes',id):Q,c=find('clients',q.clientId)||{},r=calc(q),S=db.settings;
+ const q=id?find('quotes',id):Q,c=find('clients',q.clientId)||{},r=pdfRnd(q,calc(q)),S=db.settings;
  for(const w of r.rows)if(w.img&&w.thm&&w.col)w.img=await tintImg(w.img,w.col);
  const PL=pdfLang();LOC=LOCS[PL];
  const dt=new Date(q.date+'T12:00:00').toLocaleDateString(LOC,{day:'2-digit',month:'long',year:'numeric'});
@@ -1364,8 +1378,8 @@ async function printQ(id,work){
   h+=`<table><tr><th><th>Oggetto<th class=t>Qtà<th>Materiale<th>Colore<th>Finitura<th>Stampante<th class=t>Peso<th class=t>Tempo<th class=t>Manuale</tr>`+r.rows.map(w=>`<tr><td>${th(w)}<td class=nm>${esc(w.name)}<td class=t>${w.n}<td>${w.multi?'<b>Multicolore</b>'+(w.mt?'<div class=sb>'+esc(w.mt)+'</div>':''):esc(w.mat)}<td>${col(w,1)}<td>${esc(w.fin||'-')}<td>${esc(w.pr)}<td class=t>${w.g} g<td class=t>${fmtH(w.h)}<td class=t>${w.min} min</tr>`).join('')+`</table><div class=nt>Totale materiale: ${(r.kg*1000).toFixed(0)} g · Tempo di stampa totale: ${fmtH(r.hrs)}</div>`;
  }else{
   h+=`<table><tr><th><th>Articolo<th>Materiale<th>Colore<th>Finitura<th class=t>Qtà<th class=t>Prezzo<th class=t>Importo</tr>`+r.rows.map(w=>`<tr><td>${th(w)}<td class=nm>${esc(w.name)}<td>${w.multi?'<b>Multicolore</b>':esc(w.mat)}${w.mt?`<div class=sb>${esc(w.mt)}</div>`:''}<td>${col(w)}<td>${esc(w.fin||'-')}<td class=t>${w.n}<td class=t>${eur(w.unit)}<td class=t>${eur(w.tot)}</tr>`).join('')
-  +(q.extras||[]).map(id=>find('extras',id)).filter(Boolean).map(x=>`<tr><td><td class=nm colspan=4>${esc(x.name)}<td class=t>1<td class=t>${eur(x.price)}<td class=t>${eur(x.price)}</tr>`).join('')
-  +`</table><div class=tt>${r.disc||r.ex||r.urg||r.min?`<div><span>Subtotale</span><span>${eur(r.sub)}</span></div>`:''}${r.disc?`<div><span>Sconto ${q.disc}%</span><span>-${eur(r.disc)}</span></div>`:''}${r.urg?`<div><span>Urgenza ${+q.urgP||0}%</span><span>${eur(r.urg)}</span></div>`:''}${r.min?`<div><span>Importo minimo di lavorazione</span><span>${eur(r.min)}</span></div>`:''}${r.ship?`<div><span>Spedizione</span><span>${eur(r.ship)}</span></div>`:''}${Math.abs(r.rnd)>=.005?`<div><span>Arrotondamento</span><span>${eur(r.rnd)}</span></div>`:''}${S.useVat?`<div><span>Imponibile</span><span>${eur(r.net)}</span></div><div><span>IVA ${S.vat}%</span><span>${eur(r.vat)}</span></div>`:''}<div class=g><span>Totale</span><span>${eur(r.total)}</span></div>${r.dep>0?`<div><span>Acconto richiesto</span><span>${eur(r.dep)}</span></div><div><span>Saldo</span><span>${eur(r.total-r.dep)}</span></div>`:''}</div>`;
+  +(q.extras||[]).map(id=>find('extras',id)).filter(Boolean).map(x=>`<tr><td><td class=nm colspan=4>${esc(x.name)}<td class=t>1<td class=t>${eur(x.price*r.xk)}<td class=t>${eur(x.price*r.xk)}</tr>`).join('')
+  +`</table><div class=tt>${r.disc||r.ex||r.urg||r.min?`<div><span>Subtotale</span><span>${eur(r.sub)}</span></div>`:''}${r.disc?`<div><span>Sconto ${q.disc}%</span><span>-${eur(r.disc)}</span></div>`:''}${r.urg?`<div><span>Urgenza ${+q.urgP||0}%</span><span>${eur(r.urg)}</span></div>`:''}${r.min?`<div><span>Importo minimo di lavorazione</span><span>${eur(r.min)}</span></div>`:''}${r.ship?`<div><span>Spedizione</span><span>${eur(r.ship)}</span></div>`:''}${S.useVat?`<div><span>Imponibile</span><span>${eur(r.net)}</span></div><div><span>IVA ${S.vat}%</span><span>${eur(r.vat)}</span></div>`:''}<div class=g><span>Totale</span><span>${eur(r.total)}</span></div>${r.dep>0?`<div><span>Acconto richiesto</span><span>${eur(r.dep)}</span></div><div><span>Saldo</span><span>${eur(r.total-r.dep)}</span></div>`:''}</div>`;
  }
  if((q.notes||'').trim())h+=`<div class=nt><b>Note per il cliente</b><br><span data-nt>${esc(q.notes.trim())}</span></div>`;
  if(!work&&(q.photos||[]).length)h+=`<div class=fo><b>Foto</b><div>${q.photos.map(u=>`<img src="${u}">`).join('')}</div></div>`;
@@ -1695,8 +1709,8 @@ async function impSlicer(el,forceMat,smap){
 const nRing=(p,c,t,s,z)=>`<svg class="${z||'nrg'}" viewBox="0 0 130 130" data-nt><circle cx=65 cy=65 r=55 fill=none stroke="var(--tint2)" stroke-width=9 />${p>0?`<circle cx=65 cy=65 r=55 fill=none stroke="${c}" stroke-width=9 stroke-linecap=round pathLength=100 stroke-dasharray="${Math.min(100,p)} 100" transform="rotate(-90 65 65)" style="filter:drop-shadow(0 0 5px ${c})"/>`:''}<text x=65 y="${s?68:73}" text-anchor=middle fill="var(--tx)" font-size=25>${t}</text>${s?`<text x=65 y=86 text-anchor=middle fill="var(--mu)" font-size=12.5>${s}</text>`:''}</svg>`;
 function nLine(v){const m=Math.max(...v,1),n=v.length-1,P=v.map((x,i)=>[i*800/n,100-x/m*88]),d='M'+P.map((p,i)=>i?`C${(P[i-1][0]+p[0])/2} ${P[i-1][1]} ${(P[i-1][0]+p[0])/2} ${p[1]} ${p[0]} ${p[1]}`:p.join(' ')).join('');
  return `<svg viewBox="0 0 800 104" preserveAspectRatio=none><defs><linearGradient id=nlg x2=0 y2=1><stop stop-color="var(--ac)" stop-opacity=.34 /><stop offset=1 stop-color="var(--ac)" stop-opacity=0 /></linearGradient></defs><path d="${d}L800 104L0 104Z" fill="url(#nlg)"/><path d="${d}" fill=none stroke="var(--ac)" stroke-width=2.5 vector-effect=non-scaling-stroke style="filter:drop-shadow(0 0 6px var(--ac))"/>${P.map((p,i)=>`<rect x="${p[0]-36}" y=0 width=72 height=104 fill=transparent><title>${eur(v[i])}</title></rect>`).join('')}</svg>`}
-const N3={L:[],s:null,ly:0,rot:.6,drag:null,t:0,key:'',cache:new Map(),on:false,ix:0,it:[]},NL=70;
-const nStage=b=>`<div class="card nst" id=nst><canvas></canvas><div class=ntl><div><b id=n3t data-nt></b><span class=mu id=n3h data-nt></span><br><span id=n3c class=nchp data-nt hidden></span></div>${b||''}</div><button id=n3p class=n3p hidden onclick="N3.live?prnChoose():nLink()">Scegli il modello 3D</button><div class=n3b id=n3b hidden><i></i></div><div class=nft><span class="mu nly">Strato<b id=n3l data-nt></b></span><span class=mu><span id=n3ol>Tempo</span><b id=n3o data-nt></b></span><span class=mu><span id=n3gl>Peso</span><b id=n3g data-nt></b></span></div></div>`;
+const N3={L:[],s:null,ly:0,rot:.6,tilt:null,drag:null,t:0,key:'',cache:new Map(),on:false,ix:0,it:[]},NL=70;
+const nStage=b=>`<div class="card nst" id=nst><canvas title="${T2('Trascina in ogni direzione per girarlo. Doppio clic per tornare alla vista iniziale.','Drag in any direction to turn it. Double-click to go back to the initial view.')}"></canvas><div class=ntl><div><b id=n3t data-nt></b><span class=mu id=n3h data-nt></span><br><span id=n3c class=nchp data-nt hidden></span></div>${b||''}</div><button id=n3p class=n3p hidden onclick="N3.live?prnChoose():nLink()">Scegli il modello 3D</button><div class=n3b id=n3b hidden><i></i></div><div class=nft><span class="mu nly">Strato<b id=n3l data-nt></b></span><span class=mu><span id=n3ol>Tempo</span><b id=n3o data-nt></b></span><span class=mu><span id=n3gl>Peso</span><b id=n3g data-nt></b></span></div></div>`;
 /* vaso di esempio, quando non c'e' nessun modello */
 function nVase(){const L=[];for(let l=0;l<NL;l++){const h=l/NL,R=54+24*Math.sin(h*3.3+.5)-h*8,a=[];let p;for(let i=0;i<=72;i++){const t=i/72*6.2832,r=R*(1+.09*Math.cos(t*8)),q=[r*Math.cos(t+h*1.9),r*Math.sin(t+h*1.9)];if(p)a.push(p[0],p[1],q[0],q[1]);p=q}L.push(a)}return{L,h:190}}
 /* taglia il modello in strati: per ogni triangolo i segmenti sui piani attraversati */
@@ -1721,18 +1735,18 @@ async function nLink(){const i=N3.it[N3.ix];if(!i)return;const r=await api.pickM
  const old=i.src,ix=N3.ix;if(cur!='dash'&&Q&&Q.items.includes(i)){Q.items.forEach(x=>{if(x.src==old)x.src=r[0]});tot()}else{db.quotes.forEach(q=>q.items.forEach(x=>{if(x.src==old)x.src=r[0]}));save()}nShow(N3.it,ix)}
 function nStep(d){const n=N3.it.length;if(n>1)nShow(N3.it,(N3.ix+d+n)%n)}
 function nPaint(){const c=$('#nst canvas');if(!c)return false;const k=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight,W=Math.round(w*k),H=Math.round(h*k);if(c.width!=W||c.height!=H){c.width=W;c.height=H}
- const g=c.getContext('2d'),ac=getComputedStyle(document.documentElement).getPropertyValue('--ar').trim()||'94,242,214',s=Math.min(w/320,h/365),ti=N3.s&&N3.s.flat?.72:.36,by=h*(ti>.5?.55:.72),co=Math.cos(N3.rot),si=Math.sin(N3.rot),pr=(x,y,z)=>{const X=x*co-y*si,Z=x*si+y*co,d=640/(640+Z);return[w/2+X*s*d,by-z*s*.92*d+Z*ti*s*d,Z]};
+ const g=c.getContext('2d'),ac=getComputedStyle(document.documentElement).getPropertyValue('--ar').trim()||'94,242,214',s=Math.min(w/330,h/430),ti=N3.tilt??(N3.s&&N3.s.flat?.8:.38),ct=Math.cos(ti),st=Math.sin(ti),zm=(N3.s?N3.s.h:190)/2,co=Math.cos(N3.rot),si=Math.sin(N3.rot),pr=(x,y,z)=>{const X=x*co-y*si,Z=x*si+y*co,u=z-zm,d=640/(640+Z*ct-u*st);return[w/2+X*s*d,h*.48-(u*ct+Z*st)*s*.94*d,Z]};
  g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,w,h);g.lineWidth=1;const L=(a,b,o)=>{const p=pr(...a),q=pr(...b);g.strokeStyle=`rgba(${ac},${o})`;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.stroke()};
  if($('#nst').classList.contains('img'))return true;for(let i=-4;i<=4;i++){const e=Math.abs(i)==4?.5:.14;L([i*32,-128,0],[i*32,128,0],e);L([-128,i*32,0],[128,i*32,0],e)}
  const D=N3.s,lt=isLight(),al=x=>lt?Math.min(1,x*1.5):x;if(!D)return true;const now=Math.floor(N3.ly);let tip;
  for(let l=0;l<NL;l++){const a=D.L[l],on=l<=now,z=l/NL*D.h,F=new Path2D(),B=new Path2D();if(!a.length)continue;for(let i=0;i<a.length;i+=4){const p=pr(a[i],a[i+1],z),q=pr(a[i+2],a[i+3],z),T=p[2]+q[2]>0?B:F;T.moveTo(p[0],p[1]);T.lineTo(q[0],q[1])}
-  g.lineWidth=on?1.5*s:.7;g.strokeStyle=`rgba(${ac},${al(on?(l==now?.9:.13):.05)})`;g.stroke(B);g.strokeStyle=`rgba(${ac},${al(on?(l==now?1:.34+.34*l/NL):.07)})`;g.stroke(F);if(l==now){const i=Math.floor((N3.ly-now)*a.length/4)*4;tip=pr(a[i],a[i+1],z)}}
+  g.lineWidth=on?1.5*s:.7;g.strokeStyle=`rgba(${ac},${al(on?(l==now?.9:.13+.25*Math.abs(st)):.05)})`;g.stroke(B);g.strokeStyle=`rgba(${ac},${al(on?(l==now?1:.34+.34*l/NL):.07)})`;g.stroke(F);if(l==now){const i=Math.floor((N3.ly-now)*a.length/4)*4;tip=pr(a[i],a[i+1],z)}}
  if(tip&&now<NL){const r=g.createRadialGradient(tip[0],tip[1],0,tip[0],tip[1],24);r.addColorStop(0,'#fff');r.addColorStop(.18,`rgba(${ac},.9)`);r.addColorStop(1,`rgba(${ac},0)`);g.fillStyle=r;g.fillRect(tip[0]-24,tip[1]-24,48,48)}
  const e=$('#n3l');if(e&&!N3.live)e.textContent=Math.min(now+1,NL)+' / '+NL;return true}
 const nRM=matchMedia('(prefers-reduced-motion:reduce)');
 function nRun(){if(nRM.matches){N3.ly=N3.live?N3.live.f*NL:NL+1;nPaint();return}if(!N3.on){N3.on=true;N3.t=performance.now();requestAnimationFrame(nLoop)}}
 function nLoop(t){if(!$('#nst')){N3.on=false;return}const d=t-N3.t;if(d>30){N3.t=t;const x=Math.min(d,80);if(N3.live)N3.ly=Math.min(NL-1,Math.floor(N3.live.f*NL))+t/2500%1;else{N3.ly+=x*.008;if(N3.ly>NL+40)N3.ly=0}if(!N3.drag)N3.rot+=x*.00022;if(!document.hidden)nPaint()}requestAnimationFrame(nLoop)}
-addEventListener('pointerdown',e=>{if(e.target.matches&&e.target.matches('#nst canvas'))N3.drag=[e.clientX,N3.rot]});addEventListener('pointermove',e=>{if(N3.drag){N3.rot=N3.drag[1]-(e.clientX-N3.drag[0])*.01;if(nRM.matches)nPaint()}});for(const n of ['pointerup','pointercancel'])addEventListener(n,()=>N3.drag=null);
+addEventListener('pointerdown',e=>{if(e.target.matches&&e.target.matches('#nst canvas'))N3.drag=[e.clientX,N3.rot,e.clientY,N3.tilt??(N3.s&&N3.s.flat?.8:.38)]});addEventListener('pointermove',e=>{if(N3.drag){N3.rot=N3.drag[1]+(e.clientX-N3.drag[0])*.01;N3.tilt=Math.max(-1.5,Math.min(1.5,N3.drag[3]+(e.clientY-N3.drag[2])*.01));if(nRM.matches)nPaint()}});for(const n of ['pointerup','pointercancel'])addEventListener(n,()=>N3.drag=null);addEventListener('dblclick',e=>{if(e.target.matches&&e.target.matches('#nst canvas')){N3.tilt=null;N3.rot=.6;if(nRM.matches)nPaint()}});
 /* ultimo preventivo con un modello 3D, per la dashboard */
 function nDash(){if(!$('#nst'))return;prnChip();if(prnOn()){$('#n3c').hidden=true;prnDash();return}$('#n3p').hidden=true;$('#n3b').hidden=true;$('#n3ol').textContent=tr('Tempo');$('#n3gl').textContent=tr('Peso');const l=[...db.quotes].sort((a,b)=>b.num-a.num).flatMap(q=>q.items.map(i=>({i,q})));const m=l.filter(x=>nMesh(x.i)).slice(0,6),p=m.length?m:l.filter(x=>x.i.img).slice(0,1);nShow(p.map(x=>x.i),null,true).then(()=>{const q=p[N3.ix];if(q&&!N3.live&&cur=='dash'&&$('#n3h'))$('#n3h').textContent=T2('Dal preventivo n. ','From quote no. ')+q.q.num})}
 function nCol(c){const m=/^#?([0-9a-f]{6})/i.exec(c||'');if(!m)return 'var(--ac)';const v=parseInt(m[1],16),r=[v>>16,v>>8&255,v&255],l=.3*r[0]+.59*r[1]+.11*r[2];if(isLight())return l>185?'rgb('+r.map(x=>Math.round(x*(1-(l-185)/70*.32))).join()+')':'#'+m[1];return l<70?'rgb('+r.map(x=>Math.round(x+(150-x)*(70-l)/70*.8)).join()+')':'#'+m[1]}

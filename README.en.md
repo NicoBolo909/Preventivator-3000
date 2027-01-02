@@ -11,12 +11,12 @@
 ## What it does
 
 - **Complete quotes:** customers, discounts, shipping, deposits, VAT and extra services.
-- **Automatic slicing with Bambu Studio, OrcaSlicer or PrusaSlicer:** process 3MF, STL and STEP files without opening the slicer window, including several files at once.
+- **Automatic slicing with Bambu Studio, OrcaSlicer or PrusaSlicer:** process 3MF, STL and STEP files without opening the slicer window, including several files at once. Slicing starts while you are still choosing the options.
 - **Files from any slicer:** reads time, weight, colors and preview from already sliced files from Bambu Studio, OrcaSlicer, PrusaSlicer (including .bgcode), Cura (including .ufp), Simplify3D and ideaMaker.
 - **Tailored pricing:** minimum price, total rounding and rush surcharge.
 - **Compare:** the same part with other materials and printers, prices side by side.
 - **Real costs:** the printer's hourly cost is calculated from its price and service life.
-- **3D preview:** see the model in the quote, and place and rotate it on the Bambu Lab A1 plate.
+- **3D preview:** turn the model to any side in the quote and the dashboard, and position it on the Bambu Lab A1 plate.
 - **Current print (Bambu Lab):** layer, percentage, time left and temperatures in the dashboard, read-only. Tested with the Bambu Lab A1. [How to connect your printer](docs/connect-your-printer.md)
 - **Material stock:** remaining amount for each spool and low-stock alerts.
 - **Import from your slicer:** printers, materials and print profiles from Bambu Studio, OrcaSlicer or PrusaSlicer.

@@ -1,7 +1,7 @@
 {
-  "version": "3000.1.9.0",
-  "notes": "V1.9: prezzo minimo e arrotondamento, supplemento urgenza, confronto tra materiali e stampanti, logo e foto nel PDF, scheda cliente, promemoria di manutenzione. In dashboard i pesi sono in grammi fino a 1 kg.\nNon serve un nuovo programma di installazione. I preventivi già fatti non cambiano.",
+  "version": "3000.2.0.0",
+  "notes": "V2.0: l'anteprima 3D si gira da ogni lato e nel PDF non c'è più la riga dell'arrotondamento (il totale non cambia).\nPer lo slicing più veloce e, su Windows, la barra del colore del programma, installa la V2.0 dalla pagina delle release su GitHub: i dati restano.",
   "file": "index.html",
-  "sha256": "e7ad45d25d60bdadeb7ef90d607c996489764b800e46766a83099c3b0a1decf3",
+  "sha256": "5e823829d8b5314fdd13d602df97be39c1a08a5bc2fc187f8aa3c14e1db5edaf",
   "needShell": 2
 }

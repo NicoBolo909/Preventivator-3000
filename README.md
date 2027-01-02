@@ -11,12 +11,12 @@
 ## Cosa fa
 
 - **Preventivi completi:** clienti, sconti, spedizione, acconto, IVA e servizi extra.
-- **Slicing automatico con Bambu Studio, OrcaSlicer o PrusaSlicer:** elabora file 3MF, STL e STEP senza aprire la finestra dello slicer, anche più file insieme.
+- **Slicing automatico con Bambu Studio, OrcaSlicer o PrusaSlicer:** elabora file 3MF, STL e STEP senza aprire la finestra dello slicer, anche più file insieme. Il calcolo parte già mentre scegli le opzioni.
 - **File di qualsiasi slicer:** legge tempo, peso, colori e anteprima dai file già affettati di Bambu Studio, OrcaSlicer, PrusaSlicer (anche .bgcode), Cura (anche .ufp), Simplify3D e ideaMaker.
 - **Prezzi su misura:** prezzo minimo, arrotondamento del totale e supplemento per le urgenze.
 - **Confronto:** lo stesso pezzo con altri materiali e stampanti, con i prezzi affiancati.
 - **Costi reali:** il costo orario della stampante si calcola da prezzo e vita utile.
-- **Anteprima 3D:** vedi il modello nel preventivo, e posizionalo e ruotalo sul piatto della Bambu Lab A1.
+- **Anteprima 3D:** giri il modello da ogni lato nel preventivo e nella dashboard, e lo posizioni sul piatto della Bambu Lab A1.
 - **Stampa in corso (Bambu Lab):** strato, percentuale, tempo rimanente e temperature nella dashboard, in sola lettura. Provato con la Bambu Lab A1. [Come collegare la stampante](docs/collegare-la-stampante.md)
 - **Magazzino materiali:** quantità rimaste per bobina e avvisi sotto soglia.
 - **Import dallo slicer:** stampanti, materiali e profili di stampa da Bambu Studio, OrcaSlicer o PrusaSlicer.
