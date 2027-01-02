@@ -26,7 +26,7 @@ npm init -y >/dev/null || fail "npm non funziona."
 npm install "electron@$ELECTRON" --ignore-scripts --no-audit --no-fund || fail "download di Electron non riuscito."
 
 build() {
-  ARCH="$1"; LABEL="$2"
+  ARCH="$1"; LABEL="$2"; BINARCH="$ARCH"; [ "$ARCH" = x64 ] && BINARCH=x86_64
   echo
   echo "[2/3] App per $LABEL..."
   rm -rf "$WORK/node_modules/electron/dist" "$WORK/node_modules/electron/path.txt"
@@ -37,7 +37,7 @@ build() {
   STAGE="$WORK/stage-$ARCH"; APP="$STAGE/Preventivator 3000.app"
   mkdir -p "$STAGE"
   cp -R "$SRCAPP" "$APP" || fail "copia dell'app non riuscita."
-  lipo -archs "$APP/Contents/MacOS/Electron" | grep -q "$ARCH" || fail "architettura sbagliata: atteso $ARCH."
+  lipo -archs "$APP/Contents/MacOS/Electron" | grep -qw "$BINARCH" || fail "architettura sbagliata: atteso $ARCH."
 
   RES="$APP/Contents/Resources"
   mkdir -p "$RES/app"
